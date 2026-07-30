@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# WithPic
 
-## Getting Started
+사진 폴더에서 '나'와 '친구'가 함께 나온 사진만 AI(Gemini)로 자동 골라주는 웹앱
 
-First, run the development server:
+## 폴더 구조
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+withpic/
+├── frontend/   # Next.js 웹앱 (Vercel에 배포)
+└── backend/    # Supabase Edge Function 코드 (Supabase 대시보드에 붙여넣어 배포)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **frontend**: 사용자가 실제로 보는 화면. 기준 얼굴 사진 선택 → 폴더 선택 → 결과 확인/공유
+- **backend**: Gemini API 키를 안전하게 보관하고 호출하는 서버 코드. Supabase Edge Function으로 동작
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 시작하기
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **frontend 실행**: [frontend/README.md](frontend/README.md) 참고
+2. **backend 배포**: [backend/README.md](backend/README.md) 참고 (터미널/CLI 없이 Supabase 대시보드에서 진행)
 
-## Learn More
+## 환경변수 요약
 
-To learn more about Next.js, take a look at the following resources:
+| 파일 | 용도 | 넣을 값 |
+|---|---|---|
+| `frontend/.env.local` | 프론트엔드가 Supabase에 접속 | Supabase 프로젝트 URL, anon(publishable) key |
+| Supabase 대시보드 → Edge Functions → Secrets | Gemini API 호출 | `GEMINI_API_KEY` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+두 값 모두 git에는 올라가지 않습니다 (`.gitignore`에서 `.env*` 전체 차단).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 테스트 방법
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`샘플테스트` 폴더에 아이돌 사진 여러 장(그룹 사진 포함)을 넣어두고, 그 폴더를 "전체 사진 폴더"로 선택해 필터링이 잘 되는지 확인합니다. 실제 개인 사진 없이도 오탐/미탐, 공유 기능까지 반복 테스트할 수 있습니다.
